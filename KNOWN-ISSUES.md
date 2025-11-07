@@ -535,7 +535,7 @@ Found a bug? Here's how to report it:
 
 ### GitHub Issues
 
-1. Go to: https://github.com/yourusername/ai-cms/issues
+1. Go to: https://github.com/travissutphin/ai-cms/issues
 2. Click "New Issue"
 3. Choose template: "Bug Report"
 4. Fill in all sections

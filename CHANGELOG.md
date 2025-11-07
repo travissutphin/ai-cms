@@ -202,11 +202,11 @@ php -l config.php
 
 ## Reporting Issues
 
-Found a bug? [Create an issue](https://github.com/yourusername/ai-cms/issues)
+Found a bug? [Create an issue](https://github.com/travissutphin/ai-cms/issues)
 
 Security vulnerability? See [SECURITY.md](SECURITY.md)
 
 ---
 
-[Unreleased]: https://github.com/yourusername/ai-cms/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/yourusername/ai-cms/releases/tag/v1.0.0
+[Unreleased]: https://github.com/travissutphin/ai-cms/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/travissutphin/ai-cms/releases/tag/v1.0.0

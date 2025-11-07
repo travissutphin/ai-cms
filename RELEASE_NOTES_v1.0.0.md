@@ -123,7 +123,7 @@ AI-CMS is a **file-based, database-free CMS** built with modern PHP that lets yo
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/yourusername/ai-cms.git
+git clone https://github.com/travissutphin/ai-cms.git
 cd ai-cms
 ```
 
@@ -384,8 +384,8 @@ If you find AI-CMS useful:
 
 ## 📞 Contact
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/ai-cms/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/yourusername/ai-cms/discussions)
+- **Issues:** [GitHub Issues](https://github.com/travissutphin/ai-cms/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/travissutphin/ai-cms/discussions)
 - **Security:** See [SECURITY.md](SECURITY.md)
 
 ---

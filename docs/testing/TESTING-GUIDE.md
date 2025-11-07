@@ -712,7 +712,7 @@ When reporting issues, include:
    - BASE_PATH value
    - Any custom modifications
 
-**Submit to:** [GitHub Issues](https://github.com/yourusername/ai-cms/issues)
+**Submit to:** [GitHub Issues](https://github.com/travissutphin/ai-cms/issues)
 
 ---
 

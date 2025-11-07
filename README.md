@@ -65,7 +65,7 @@ A modern, file-based CMS designed for developers who value simplicity, performan
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/ai-cms.git
+git clone https://github.com/travissutphin/ai-cms.git
 cd ai-cms
 
 # Copy configuration template
@@ -118,7 +118,7 @@ define('SITE_EMAIL', 'hello@yoursite.com');
 define('ANALYTICS_ID', 'G-XXXXXXXXXX');
 
 // Optional: Social Media
-define('GITHUB_URL', 'https://github.com/yourusername');
+define('GITHUB_URL', 'https://github.com/travissutphin');
 define('LINKEDIN_URL', 'https://linkedin.com/in/yourusername');
 define('TWITTER_HANDLE', 'yourusername');
 
@@ -324,8 +324,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 💬 Community & Support
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/ai-cms/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/yourusername/ai-cms/discussions)
+- **Issues:** [GitHub Issues](https://github.com/travissutphin/ai-cms/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/travissutphin/ai-cms/discussions)
 - **Email:** support@ai-cms.dev
 
 ---

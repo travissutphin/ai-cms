@@ -28,7 +28,7 @@ Getting started takes just minutes:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/ai-cms.git
+git clone https://github.com/travissutphin/ai-cms.git
 
 # Copy config template
 cp config.example.php config.php
