@@ -104,6 +104,7 @@ ehthumbs.db
 
 # Claude Code specific
 .claude/
+CLAUDE.md
 
 # Development documentation
 /docs/kanban.html
