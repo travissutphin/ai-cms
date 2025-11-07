@@ -193,11 +193,11 @@ function calculate_reading_time($content) {
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center gap-3">
                                             <div class="w-10 h-10 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center">
-                                                <span class="text-white font-semibold">TS</span>
+                                                <span class="text-white font-semibold"><?php echo strtoupper(substr(SITE_NAME, 0, 2)); ?></span>
                                             </div>
                                             <div>
-                                                <p class="text-sm font-semibold text-theme-primary">Travis Sutphin</p>
-                                                <p class="text-xs text-theme-secondary">AI-Tech-Solutions</p>
+                                                <p class="text-sm font-semibold text-theme-primary"><?php echo SITE_NAME; ?></p>
+                                                <p class="text-xs text-theme-secondary"><?php echo isset($featured_post['author']) ? $featured_post['author'] : 'Author'; ?></p>
                                             </div>
                                         </div>
                                         <a href="<?php echo BASE_PATH; ?>/blog/<?php echo e($featured_post['slug']); ?>"
@@ -265,9 +265,9 @@ function calculate_reading_time($content) {
                                         <!-- Author -->
                                         <div class="flex items-center gap-2 mt-auto">
                                             <div class="w-8 h-8 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center">
-                                                <span class="text-white text-xs font-semibold">TS</span>
+                                                <span class="text-white text-xs font-semibold"><?php echo strtoupper(substr(SITE_NAME, 0, 2)); ?></span>
                                             </div>
-                                            <span class="text-xs text-theme-secondary">Travis Sutphin</span>
+                                            <span class="text-xs text-theme-secondary"><?php echo isset($post['author']) ? $post['author'] : SITE_NAME; ?></span>
                                         </div>
                                     </div>
                                 </div>

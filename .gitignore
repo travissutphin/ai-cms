@@ -33,6 +33,7 @@ access.log
 .env.local
 .env.*.local
 config.local.php
+config.php
 
 # Database
 *.sql
@@ -102,7 +103,7 @@ ehthumbs.db
 /docs/_build/
 
 # Claude Code specific
-CLAUDE.md
+.claude/
 
 # Development documentation
 /docs/kanban.html

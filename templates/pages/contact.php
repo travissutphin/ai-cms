@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $body .= "<p><strong>Message:</strong></p>";
             $body .= "<p style='background-color: #f8f9fa; padding: 15px; border-left: 4px solid #2be256;'>" . nl2br(htmlspecialchars($message)) . "</p>";
             $body .= "<hr style='margin-top: 30px; border: 1px solid #e0e0e0;'>";
-            $body .= "<p style='color: #666; font-size: 12px;'>This message was sent from the contact form on travissutphin.com</p>";
+            $body .= "<p style='color: #666; font-size: 12px;'>This message was sent from the contact form on " . $_SERVER['HTTP_HOST'] . "</p>";
             $body .= "</body></html>";
 
             // Headers for HTML email
@@ -57,14 +57,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="max-w-3xl mx-auto relative z-10">
         <h1 class="contact-title text-4xl font-bold text-center mb-8">Get In Touch</h1>
         <p class="contact-subtitle text-xl text-center mb-12">
-            Ready to discuss your project? I'd love to hear from you.
+            Ready to discuss your project? Send us a message.
         </p>
 
         <?php if ($success): ?>
             <?php render_partial('alert', [
                 'type' => 'success',
                 'title' => 'Message Sent!',
-                'message' => 'Thank you for your message. I\'ll get back to you within 24 hours.'
+                'message' => 'Thank you for your message. We\'ll get back to you within 24 hours.'
             ]); ?>
         <?php endif; ?>
 

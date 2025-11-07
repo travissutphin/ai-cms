@@ -11,14 +11,16 @@
         'tags' => $tags ?? []
     ]); ?>
 
+    <?php if (defined('ANALYTICS_ID') && !empty(ANALYTICS_ID)): ?>
     <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-46PTMWC8QF"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo ANALYTICS_ID; ?>"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-46PTMWC8QF');
+        gtag('config', '<?php echo ANALYTICS_ID; ?>');
     </script>
+    <?php endif; ?>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>

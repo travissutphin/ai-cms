@@ -1,26 +1,26 @@
 {
     "title": "Home",
-    "meta_description": "Your Half-Built App Deserves a Full Launch. As your Fractional CTO, I'll finish what you started—fast—with AI and automation baked in.",
-    "headline": "Your Half-Built App Deserves a Full Launch.",
-    "subheadline": "As your Fractional CTO, I'll finish what you started—fast—with AI and automation baked in.",
+    "meta_description": "AI-powered file-based CMS for modern developers. No database required. Built with PHP, powered by simplicity.",
+    "headline": "Build Your Website with AI-Powered Simplicity",
+    "subheadline": "A file-based CMS designed for developers who value performance, simplicity, and AI integration. No database, no complexity—just clean code.",
     "services": [
         {
-            "icon": "wrench",
-            "title": "Finish Your App",
-            "description": "Turn your unfinished project into a production-ready application.",
-            "features": ["Complete development", "Bug fixes", "Launch support"]
+            "icon": "zap",
+            "title": "Lightning Fast",
+            "description": "No database queries means blazing fast page loads and instant content updates.",
+            "features": ["File-based architecture", "Zero database overhead", "Instant deployments"]
         },
         {
             "icon": "bot",
-            "title": "AI Integration",
-            "description": "Add intelligent automation to supercharge your workflows.",
-            "features": ["Custom AI solutions", "Workflow automation", "Smart features"]
+            "title": "AI-Integrated",
+            "description": "Built to work seamlessly with AI tools like Claude Code for content and development.",
+            "features": ["AI-assisted content", "Code generation", "Smart workflows"]
         },
         {
-            "icon": "brain",
-            "title": "Fractional CTO",
-            "description": "Strategic technical leadership without the full-time cost.",
-            "features": ["Technical strategy", "Team guidance", "Architecture decisions"]
+            "icon": "code",
+            "title": "Developer-Friendly",
+            "description": "Clean PHP code, modern CSS, and markdown content. Version control ready out of the box.",
+            "features": ["Simple codebase", "Easy customization", "Git-based workflow"]
         }
     ]
 }

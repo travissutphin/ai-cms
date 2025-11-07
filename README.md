@@ -1,205 +1,335 @@
-# AI-Powered Website: Zero Database, Zero Traditional CMS
+# AI-CMS: File-Based Content Management for Modern Developers
 
-A modern, high-performance website that demonstrates AI as the content management system. Built with PHP 8+, file-based architecture, and Claude Code integration for seamless content management.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![PHP Version](https://img.shields.io/badge/PHP-8.0%2B-purple.svg)](https://php.net)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-## 🚀 Live Demo
-**[travissutphin.com](https://travissutphin.com)** - See it in action
+A modern, file-based CMS designed for developers who value simplicity, performance, and AI integration. No database required, no complexity—just clean PHP and markdown content.
 
-## 🎯 What Makes This Unique
+## 🚀 Features
 
-This isn't just another website—it's a **proof of concept** for the future of content management:
+### AI-Powered Content Management
+- **Claude Code Integration** - Manage content conversationally
+- **Automated Blog Posts** - AI-generated frontmatter and SEO
+- **Smart Content Updates** - Version-controlled, git-based workflow
 
-### AI-Powered CMS
-- **Content managed entirely through Claude Code**
-- **No database dependencies** - everything is file-based
-- **Real-time content updates** via AI conversation
-- **Automated blog post creation** with proper frontmatter and SEO
+### File-Based Architecture
+- **Zero Database** - All content in markdown files
+- **Lightning Fast** - No database queries, pure file reads
+- **Version Control Ready** - Track everything with git
+- **Easy Backups** - Just copy your files
 
-### Modern Architecture
-- **Zero-config deployment** - works on any PHP 8+ server
-- **File-based content system** using Markdown
-- **Smart BASE_PATH detection** for any hosting environment
-- **Production-ready security** with HTTPS enforcement
+### Developer Experience
+- **5-Minute Setup** - No complex installation
+- **Environment Auto-Detection** - Works anywhere
+- **Clean Codebase** - Modern PHP 8+ with best practices
+- **Fully Customizable** - Templates, themes, functionality
 
-### Performance Optimized
-- **Image lazy loading** with performance monitoring
-- **Schema.org structured data** for enhanced SEO
-- **Mobile-first responsive design**
-- **Static asset optimization** with proper caching headers
-
-## 🛠 Technical Stack
-
-```
-Frontend:  Tailwind CSS (CDN), Vanilla JavaScript
-Backend:   PHP 8+, File-based architecture
-Content:   Markdown with Parsedown
-Routing:   Custom router with BASE_PATH detection
-AI-CMS:    Claude Code integration
-Deploy:    Standard git workflow
-```
+### Production Ready
+- **Security First** - CSRF protection, HTTPS enforcement
+- **Performance Optimized** - Lazy loading, caching headers
+- **SEO Built-In** - Schema.org structured data, Open Graph
+- **Mobile Responsive** - iOS-style navigation, dark mode
 
 ## 📁 Project Structure
 
 ```
-├── public/                 # Web root
-│   ├── assets/            # Static assets (images, etc.)
-│   └── index.php          # Entry point
-├── content/               # Markdown content files
-│   └── blog/              # Blog posts with frontmatter
-├── templates/             # PHP template system
-│   ├── layouts/           # Base layouts
-│   ├── pages/             # Page templates
-│   └── partials/          # Reusable components
-├── lib/                   # Core functions
-└── config.php             # Environment configuration
+/ai-cms
+├── /public                 # Web root (point your server here)
+│   ├── /assets            # Static assets (CSS, JS, images)
+│   ├── /css               # Theme stylesheets
+│   ├── /js                # JavaScript (theme switcher, lazy loading)
+│   └── index.php          # Main router
+├── /content               # Your content
+│   ├── /blog              # Blog posts (markdown with frontmatter)
+│   └── /pages             # Page data (JSON)
+├── /templates             # PHP templates
+│   ├── /layouts           # Base page layouts
+│   ├── /pages             # Page templates
+│   └── /partials          # Reusable components
+├── /lib                   # Core functions
+│   ├── functions.php      # Helper functions
+│   └── Parsedown.php      # Markdown parser
+├── config.php             # Site configuration
+└── config.example.php     # Configuration template
 ```
 
-## 🔧 Key Features
+## 🔧 Quick Start
 
-### Content Management via AI
-- **Blog posts created conversationally** with Claude
-- **Automated frontmatter generation** (meta, tags, reading time)
-- **Image asset management** through AI commands
-- **SEO optimization** built into the content creation process
+### Prerequisites
+- PHP 8.0 or higher
+- Web server (Apache, Nginx, or PHP built-in)
+- Optional: Composer (not required, but useful)
 
-### Developer Experience
-- **Single command setup** - no complex installation
-- **Environment auto-detection** (local vs production)
-- **Debug mode** for development
-- **Clean, readable codebase** following best practices
+### Installation
 
-### Production Ready
-- **HTTPS enforcement** in production
-- **Security headers** (CSP, HSTS, XSS protection)
-- **Error handling** with graceful fallbacks
-- **Performance monitoring** capabilities
-
-## 🚀 Quick Start
-
-### Local Development
 ```bash
 # Clone the repository
-git clone https://github.com/travissutphin/travissutphin.com.git
-cd travissutphin.com
+git clone https://github.com/yourusername/ai-cms.git
+cd ai-cms
 
-# Start development server
-cd public && php -S localhost:8080
+# Copy configuration template
+cp config.example.php config.php
 
-# Visit http://localhost:8080
+# Edit configuration with your details
+nano config.php
 ```
 
-### XAMPP Setup
+### Local Development
+
+**Option 1: PHP Built-in Server (Recommended for Development)**
 ```bash
-# Copy to htdocs
-cp -r public/* /xampp/htdocs/travissutphin.com/
-
-# Visit http://localhost/travissutphin.com
+cd public
+php -S localhost:8080
 ```
+Visit: `http://localhost:8080`
+
+**Option 2: XAMPP/WAMP**
+```bash
+# Copy project to htdocs
+cp -r ai-cms /xampp/htdocs/
+
+# Visit http://localhost/ai-cms/public
+```
+
+**Option 3: Docker** (coming soon)
 
 ### Production Deployment
-Works on any PHP 8+ server. Simply upload files and configure your web root to the `public/` directory.
 
-## 🤖 AI Content Management in Action
+1. Upload files to your server
+2. Point web root to `/public` directory
+3. Update `config.php` with production settings
+4. Ensure PHP 8.0+ is enabled
+5. Set appropriate file permissions (755 for directories, 644 for files)
 
-This repository demonstrates a revolutionary approach to content management:
+Works with: **Shared hosting, VPS, Cloud (AWS, DigitalOcean, Heroku), Vercel, Netlify**
 
-### Traditional CMS Problems
-- Complex admin interfaces
-- Database dependencies
-- Version control conflicts
-- Security vulnerabilities
-- Performance overhead
+## ⚙️ Configuration
 
-### AI-CMS Solution
-- **Conversational content creation** with Claude Code
-- **Version controlled content** via git
-- **Zero security attack surface** (no admin interface)
-- **Lightning fast** (no database queries)
-- **Developer-friendly** (everything is code)
+Edit `config.php` to customize your site:
 
-### Real Examples
-
-**Creating a blog post:**
-```
-Human: "Create a blog post about AI project management"
-Claude: [Creates markdown file with proper frontmatter, SEO, and content]
-```
-
-**Managing images:**
-```
-Human: "The blog post image is missing"
-Claude: [Identifies issue, creates/deploys image, updates references]
-```
-
-**Content updates:**
-```
-Human: "Update the about page with new information"
-Claude: [Modifies content files, maintains SEO, deploys changes]
-```
-
-## 💡 Why This Matters
-
-### For Developers
-- **Learn modern file-based architecture** without database complexity
-- **See AI integration** in real-world application
-- **Study production-ready PHP** with best practices
-- **Understand deployment automation** and environment handling
-
-### For Employers/Clients
-- **Proof of concept** for next-generation content management
-- **Demonstration of AI-human collaboration** in development
-- **Example of clean, maintainable architecture**
-- **Showcase of modern development practices**
-
-### For the Industry
-- **Alternative to traditional CMS** complexity
-- **Bridge between AI capabilities and practical implementation**
-- **Template for future AI-integrated applications**
-
-## 🔍 Technical Deep Dive
-
-### File-Based Architecture Benefits
-- **No database setup** or maintenance
-- **Version control everything** (content + code)
-- **Backup and restore** via git
-- **Easy migration** between environments
-
-### Smart Environment Detection
 ```php
-// Automatically detects production vs development
-$is_production = ($host === 'travissutphin.com');
+// Site Information
+define('SITE_NAME', 'Your Site Name');
+define('SITE_URL', 'https://yoursite.com');
+define('SITE_EMAIL', 'hello@yoursite.com');
 
-// Configures BASE_PATH for any hosting setup
-define('BASE_PATH', auto_detect_path());
+// Optional: Analytics
+define('ANALYTICS_ID', 'G-XXXXXXXXXX');
+
+// Optional: Social Media
+define('GITHUB_URL', 'https://github.com/yourusername');
+define('LINKEDIN_URL', 'https://linkedin.com/in/yourusername');
+define('TWITTER_HANDLE', 'yourusername');
+
+// Environment (auto-detected, can override)
+define('DEBUG_MODE', false);
 ```
 
-### AI Integration Points
-- **Content creation** through conversational interface
-- **Asset management** via AI commands
-- **SEO optimization** built into AI workflows
-- **Performance monitoring** with AI analysis
+See `config.example.php` for complete documentation.
 
-## 📚 Learning Opportunities
+## ✍️ Creating Content
 
-Study this codebase to understand:
-- **Modern PHP patterns** without framework overhead
-- **File-based content management** systems
-- **Environment-agnostic deployment** strategies
-- **AI-human collaboration** in development
-- **Performance optimization** techniques
-- **Security best practices** for production
+### Blog Posts
+
+Create markdown files in `/content/blog/` with this format:
+
+**Filename:** `YYYY-MM-DD-slug.md`
+
+**Content:**
+```markdown
+---
+title: "Your Post Title"
+date: "2025-01-15"
+excerpt: "A brief summary of your post"
+tags: ["Tag1", "Tag2", "Tag3"]
+author: "Your Name"
+readingTime: 5
+image: "/assets/images/blogs/2025-01-15-slug.png"
+---
+
+# Your Post Title
+
+Your markdown content here...
+```
+
+### Pages
+
+Page data is stored in `/content/pages/` as JSON files.
+
+**Example** (`home.json`):
+```json
+{
+    "title": "Home",
+    "headline": "Welcome to AI-CMS",
+    "services": [
+        {
+            "icon": "zap",
+            "title": "Fast",
+            "description": "Lightning-fast performance"
+        }
+    ]
+}
+```
+
+## 🎨 Customization
+
+### Theme Colors
+
+Edit `/public/css/theme-variables.css`:
+
+```css
+:root {
+    --color-primary-green: #2be256;
+    --color-primary-blue: #3d608f;
+    --color-dark: #1a1a1a;
+    --color-light: #f8f9fa;
+}
+```
+
+### Templates
+
+All templates are in `/templates/`:
+- **Layouts:** Base HTML structure
+- **Pages:** Individual page templates
+- **Partials:** Reusable components (header, footer, cards, etc.)
+
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed customization guide.
+
+### Adding New Pages
+
+1. Create template in `/templates/pages/yourpage.php`
+2. Add route in `/public/index.php`
+3. Add navigation link in `/templates/partials/nav.php`
+
+## 🤖 AI Integration
+
+AI-CMS is designed to work seamlessly with AI tools:
+
+### With Claude Code
+
+```
+You: "Create a blog post about [topic]"
+AI: [Generates markdown file with frontmatter, content, SEO]
+
+You: "Update the about page"
+AI: [Modifies templates/content, maintains structure]
+
+You: "Deploy to production"
+AI: [Handles git workflow, file uploads, testing]
+```
+
+### Best Practices
+- Use AI for content generation and formatting
+- Review AI-generated code before deploying
+- Leverage AI for tedious tasks (meta descriptions, tags, etc.)
+- Maintain human oversight for critical decisions
+
+## 📚 Documentation
+
+- **[Architecture Guide](docs/ARCHITECTURE.md)** - System design and structure
+- **[Customization Guide](BRANDING.md)** - Theming and branding
+- **[Security Policy](SECURITY.md)** - Security best practices
+- **[Contributing Guidelines](CONTRIBUTING.md)** - How to contribute
+- **[Deployment Guide](docs/workflows/deployment.md)** - Production deployment
+- **[Git Workflow](docs/workflows/git-workflow.md)** - Version control practices
+
+## 🧪 Testing
+
+```bash
+# Check PHP syntax
+php -l config.php
+php -l lib/functions.php
+
+# Run regression tests
+php tests/regression-tests.php
+
+# Browser testing checklist
+- Chrome, Firefox, Safari, Edge
+- Mobile: iOS Safari, Chrome Mobile
+- Dark/light mode switching
+- Responsive layouts
+```
+
+See [Testing Documentation](docs/testing/) for details.
+
+## 🛡️ Security
+
+AI-CMS follows security best practices:
+
+- ✅ CSRF token protection on forms
+- ✅ Output sanitization (XSS prevention)
+- ✅ HTTPS enforcement in production
+- ✅ Safe markdown parsing (no unsafe HTML)
+- ✅ Environment-based configuration
+- ✅ No SQL injection risk (no database!)
+
+Report security vulnerabilities to: [SECURITY.md](SECURITY.md)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for:
+- Code of Conduct
+- Development setup
+- Pull request process
+- Coding standards
+
+## 📊 Roadmap
+
+- [ ] Docker support
+- [ ] Multi-language support (i18n)
+- [ ] Comment system integration
+- [ ] RSS feed generation
+- [ ] Sitemap automation
+- [ ] Search functionality
+- [ ] Media library management
+- [ ] Plugin system
+
+## 💡 Why AI-CMS?
+
+### vs Traditional CMS (WordPress, Drupal)
+- **Simpler:** No database, no complex admin
+- **Faster:** Pure file reads, no ORM overhead
+- **Safer:** Smaller attack surface, no admin vulnerabilities
+- **Cleaner:** Version-controlled content, no database migrations
+
+### vs Static Site Generators (Hugo, Jekyll)
+- **Dynamic:** No build step required
+- **Flexible:** Real-time content updates
+- **AI-Friendly:** Conversational content management
+- **PHP-Native:** Works on any PHP host
+
+### vs Headless CMS (Contentful, Strapi)
+- **No Dependencies:** Self-hosted, no external APIs
+- **Zero Cost:** No subscription fees
+- **Full Control:** Own your content and code
+- **Git-Based:** True version control
+
+## 📖 Learn More
+
+- [Blog: Getting Started with AI-CMS](content/blog/2025-01-15-getting-started-with-ai-cms.md)
+- [Blog: Creating Content with AI](content/blog/2025-02-01-creating-blog-posts-with-ai.md)
+- [Blog: Customizing Your Site](content/blog/2025-03-10-customizing-your-site.md)
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Parsedown](https://github.com/erusev/parsedown) - Markdown parser
+- [Tailwind CSS](https://tailwindcss.com) - Utility-first CSS framework
+- [Lucide Icons](https://lucide.dev) - Beautiful icon set
+- Claude AI - AI integration and development assistance
+
+## 💬 Community & Support
+
+- **Issues:** [GitHub Issues](https://github.com/yourusername/ai-cms/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/yourusername/ai-cms/discussions)
+- **Email:** support@ai-cms.dev
 
 ---
 
-## 🎯 Project Inspiration
+**Built with ❤️ for developers who value simplicity**
 
-This project proves that **simplicity scales**. By eliminating traditional complexity (databases, CMSs, admin interfaces), we create something more powerful: **a website that thinks**.
-
-**Perfect for:**
-- Technical portfolio demonstration
-- AI integration learning
-- Modern PHP study
-- File-based architecture exploration
-- Production deployment examples
-
-**Experience the future of content management at [travissutphin.com](https://travissutphin.com)**
+⭐ Star this repo if you find it useful!

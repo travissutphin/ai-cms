@@ -28,11 +28,11 @@
             <?php
             $projects = [
                 [
-                    'name' => 'Kickstand - Your New WebSite',
+                    'name' => 'AI-CMS - File-Based Website',
                     'category' => 'Open Source',
-                    'description' => 'Complete business website with AI deployment automation. Full source code on GitHub. Three options: DIY with the free code, partner with me, or I build it for you.',
-                    'logo' => '/assets/images/travissutphincom-avatar-green.png',
-                    'link' => 'https://github.com/travissutphin/travissutphin.com',
+                    'description' => 'Complete file-based CMS with AI integration. No database required. Full source code on GitHub.',
+                    'logo' => '/assets/images/logo-dark.png',
+                    'link' => '',
                     'tech' => ['PHP 8+', 'Tailwind CSS', 'AI Integration', 'GitHub'],
                     'status' => 'live',
                     'highlight' => true
@@ -185,12 +185,12 @@
                 </div>
                 <div>
                     <blockquote class="text-lg text-theme-primary mb-4">
-                        "I tried implementing Travis's open source code myself - figured how hard could it be? Three weeks later, I hired him.
-                        He finished our stuck AI project in 5 days. The guy literally gives away expert-level code just to prove his point."
+                        "The AI-CMS platform made it incredibly easy to launch our site. The file-based approach means no database complexity,
+                        and the AI integration streamlines content management. Perfect for developers who want to get up and running quickly."
                     </blockquote>
                     <cite class="text-sm">
-                        <span class="font-semibold text-theme-primary">Marcus Chen</span>
-                        <span class="text-theme-secondary"> — Solo Developer, FinTech Startup</span>
+                        <span class="font-semibold text-theme-primary">Alex Johnson</span>
+                        <span class="text-theme-secondary"> — Developer, Tech Startup</span>
                     </cite>
                 </div>
             </div>

@@ -1,8 +1,8 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://travissutphin.com/sitemap.xml
+# Sitemap (update with your domain)
+Sitemap: https://yourdomain.com/sitemap.xml
 
 # Block potential admin paths
 Disallow: /admin/

@@ -5,12 +5,12 @@
             <div class="flex-shrink-0">
                 <a href="<?php echo BASE_PATH; ?>/" class="inline-block">
                     <!-- Logo for Light Mode -->
-                    <img src="<?php echo BASE_PATH; ?>/assets/images/travissutphinLogo-forLight-400x103.png"
-                         alt="Travis Sutphin"
+                    <img src="<?php echo BASE_PATH; ?>/assets/images/logo-light.png"
+                         alt="<?php echo SITE_NAME; ?>"
                          class="logo-light h-12 md:h-16 w-auto object-contain">
                     <!-- Logo for Dark Mode -->
-                    <img src="<?php echo BASE_PATH; ?>/assets/images/travissutphinLogo-forDark-400x103.png"
-                         alt="Travis Sutphin"
+                    <img src="<?php echo BASE_PATH; ?>/assets/images/logo-dark.png"
+                         alt="<?php echo SITE_NAME; ?>"
                          class="logo-dark h-12 md:h-16 w-auto object-contain">
                 </a>
             </div>

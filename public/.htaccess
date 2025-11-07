@@ -1,8 +1,8 @@
 RewriteEngine On
 
-# Redirect www to non-www only (let Cloudways handle HTTPS)
-RewriteCond %{HTTP_HOST} ^www\.travissutphin\.com$ [NC]
-RewriteRule ^(.*)$ https://travissutphin.com/$1 [L,R=301]
+# Redirect www to non-www (uncomment and update with your domain)
+# RewriteCond %{HTTP_HOST} ^www\.yourdomain\.com$ [NC]
+# RewriteRule ^(.*)$ https://yourdomain.com/$1 [L,R=301]
 
 # Prevent direct access to files
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -13,8 +13,8 @@ RewriteRule ^(.*)$ index.php [QSA,L]
 
 # Security headers
 <IfModule mod_headers.c>
-    # Set environment variable for production
-    SetEnvIf Host "travissutphin\.com" PRODUCTION
+    # Set environment variable for production (update with your domain)
+    # SetEnvIf Host "yourdomain\.com" PRODUCTION
 
     # Always set basic security headers
     Header always set X-Content-Type-Options "nosniff"

@@ -22,10 +22,10 @@
             <?php
             $team_members = [
                 [
-                    'name' => 'Travis Sutphin',
+                    'name' => 'Your Name',
                     'role' => 'Technical Project Manager',
-                    'photo' => BASE_PATH . '/travissutphincom-avatar-green.png',
-                    'description' => 'The central intelligence of our human-AI team, a full-stack developer who translates client needs into executable code and actionable plans.'
+                    'photo' => BASE_PATH . '/assets/images/logo-dark.png',
+                    'description' => 'The central intelligence of the human-AI team, translating needs into executable code and actionable plans.'
                 ],
                 [
                     'name' => 'Syntax',

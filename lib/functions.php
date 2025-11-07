@@ -5,9 +5,10 @@
  * Enforce HTTPS in production
  */
 function enforce_https() {
-    // Only enforce in production
+    // Check if running in production environment
+    $production_hosts = getenv('PRODUCTION_HOSTS') ? explode(',', getenv('PRODUCTION_HOSTS')) : [];
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-    $is_production = ($host === 'travissutphin.com' || $host === 'www.travissutphin.com');
+    $is_production = in_array($host, $production_hosts) || getenv('ENVIRONMENT') === 'production';
 
     if ($is_production && !is_https()) {
         $redirect_url = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];

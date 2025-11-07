@@ -15,8 +15,8 @@ php serve.php 8080
 
 ### Option 2: XAMPP Subfolder
 ```bash
-# Keep files in /xampp/htdocs/travissutphin.com
-# Access at: http://localhost/travissutphin.com/public/
+# Keep files in /xampp/htdocs/mysite
+# Access at: http://localhost/mysite/public/
 ```
 
 ### Option 3: XAMPP Root
@@ -47,9 +47,9 @@ php serve.php 8080
 
 ## Environment Detection
 The system automatically detects:
-- **Production**: travissutphin.com or www.travissutphin.com
+- **Production**: yourdomain.com or www.yourdomain.com (configure in config.php)
 - **Local with port**: localhost:8080 (BASE_PATH = '')
-- **Local subfolder**: localhost/myPersonalSite/public (BASE_PATH = '/myPersonalSite/public')
+- **Local subfolder**: localhost/mysite/public (BASE_PATH = '/mysite/public')
 
 ## No Configuration Required
 - No .htaccess needed

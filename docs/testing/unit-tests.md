@@ -1,7 +1,7 @@
 # Unit Testing Documentation
 
 ## Overview
-Unit tests for travissutphin.com focus on testing individual PHP functions and components in isolation.
+Unit tests for AI-CMS focus on testing individual PHP functions and components in isolation.
 
 ## Test Structure
 - Tests located in `/tests/unit/`

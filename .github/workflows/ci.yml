@@ -1,0 +1,197 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  php-syntax-check:
+    name: PHP Syntax Check
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        php-version: ['8.0', '8.1', '8.2', '8.3']
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup PHP ${{ matrix.php-version }}
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ matrix.php-version }}
+        extensions: json, mbstring, session, fileinfo
+        coverage: none
+
+    - name: Display PHP version
+      run: php -v
+
+    - name: Check PHP syntax (Core files)
+      run: |
+        php -l config.example.php
+        php -l lib/functions.php
+        php -l public/index.php
+
+    - name: Check PHP syntax (Templates)
+      run: |
+        find templates -name "*.php" -exec php -l {} \;
+
+    - name: Verify required extensions
+      run: |
+        php -m | grep json
+        php -m | grep mbstring
+        php -m | grep session
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Scan for dangerous functions
+      run: |
+        if grep -r "eval\|exec\|shell_exec\|system\|passthru\|proc_open\|popen" \
+          --include="*.php" lib/ templates/ public/ 2>/dev/null; then
+          echo "⚠️ Warning: Dangerous functions found"
+          exit 1
+        else
+          echo "✅ No dangerous functions found"
+        fi
+
+    - name: Check for common vulnerabilities
+      run: |
+        echo "Checking for XSS prevention..."
+        if ! grep -r "htmlspecialchars\|e(" --include="*.php" templates/ >/dev/null; then
+          echo "⚠️ Warning: No output escaping found in templates"
+          exit 1
+        fi
+        echo "✅ Output escaping found"
+
+    - name: Verify CSRF token usage
+      run: |
+        echo "Checking for CSRF tokens..."
+        if ! grep -r "csrf_token" --include="*.php" templates/pages/contact.php >/dev/null; then
+          echo "⚠️ Warning: CSRF token not found in contact form"
+          exit 1
+        fi
+        echo "✅ CSRF tokens found"
+
+  code-quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.2'
+        tools: phpcs
+
+    - name: Check for TODOs
+      run: |
+        echo "Checking for TODOs in code..."
+        grep -r "TODO\|FIXME" --include="*.php" . || echo "✅ No TODOs found"
+
+    - name: Check file permissions
+      run: |
+        echo "Checking for executable PHP files..."
+        find . -name "*.php" -perm /111 -type f | grep -v vendor || echo "✅ No executable PHP files"
+
+  documentation:
+    name: Documentation Check
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Verify required files
+      run: |
+        echo "Checking for required documentation..."
+        test -f README.md || { echo "❌ README.md missing"; exit 1; }
+        test -f LICENSE || { echo "❌ LICENSE missing"; exit 1; }
+        test -f SECURITY.md || { echo "❌ SECURITY.md missing"; exit 1; }
+        test -f CONTRIBUTING.md || { echo "❌ CONTRIBUTING.md missing"; exit 1; }
+        test -f CHANGELOG.md || { echo "❌ CHANGELOG.md missing"; exit 1; }
+        test -f CODE_OF_CONDUCT.md || { echo "❌ CODE_OF_CONDUCT.md missing"; exit 1; }
+        echo "✅ All required documentation present"
+
+    - name: Check for broken links in README
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'yes'
+        config-file: '.github/markdown-link-check-config.json'
+      continue-on-error: true
+
+  build-test:
+    name: Test Installation
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.2'
+
+    - name: Copy config
+      run: cp config.example.php config.php
+
+    - name: Test PHP built-in server
+      run: |
+        cd public
+        php -S localhost:8080 > /dev/null 2>&1 &
+        SERVER_PID=$!
+        sleep 2
+
+        # Test if server is running
+        if curl -f http://localhost:8080 > /dev/null 2>&1; then
+          echo "✅ Server started successfully"
+        else
+          echo "❌ Server failed to start"
+          exit 1
+        fi
+
+        # Kill server
+        kill $SERVER_PID
+
+    - name: Verify directory structure
+      run: |
+        echo "Verifying directory structure..."
+        test -d public || { echo "❌ /public missing"; exit 1; }
+        test -d templates || { echo "❌ /templates missing"; exit 1; }
+        test -d content || { echo "❌ /content missing"; exit 1; }
+        test -d lib || { echo "❌ /lib missing"; exit 1; }
+        test -d docs || { echo "❌ /docs missing"; exit 1; }
+        echo "✅ Directory structure valid"
+
+  notification:
+    name: Build Status
+    runs-on: ubuntu-latest
+    needs: [php-syntax-check, security-scan, code-quality, documentation, build-test]
+    if: always()
+
+    steps:
+    - name: Check build status
+      run: |
+        if [ "${{ needs.php-syntax-check.result }}" == "success" ] && \
+           [ "${{ needs.security-scan.result }}" == "success" ] && \
+           [ "${{ needs.code-quality.result }}" == "success" ] && \
+           [ "${{ needs.documentation.result }}" == "success" ] && \
+           [ "${{ needs.build-test.result }}" == "success" ]; then
+          echo "✅ All checks passed!"
+          exit 0
+        else
+          echo "❌ Some checks failed"
+          exit 1
+        fi

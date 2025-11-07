@@ -51,11 +51,11 @@ $related_posts = array_slice($related_posts, 0, 3);
         <div class="flex flex-wrap items-center gap-4 text-white/90">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
-                    <span class="text-white font-semibold">TS</span>
+                    <span class="text-white font-semibold"><?php echo strtoupper(substr(SITE_NAME, 0, 2)); ?></span>
                 </div>
                 <div>
-                    <p class="font-semibold">Travis Sutphin</p>
-                    <p class="text-xs opacity-80">AI-Tech-Solutions</p>
+                    <p class="font-semibold"><?php echo SITE_NAME; ?></p>
+                    <p class="text-xs opacity-80"><?php echo isset($author) ? $author : 'Author'; ?></p>
                 </div>
             </div>
             <span class="text-white/60">•</span>
@@ -154,17 +154,16 @@ $related_posts = array_slice($related_posts, 0, 3);
                     <div class="author-bio mt-12 p-6">
                         <div class="flex items-start gap-4">
                             <div class="w-16 h-16 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center flex-shrink-0">
-                                <span class="text-white text-xl font-bold">TS</span>
+                                <span class="text-white text-xl font-bold"><?php echo strtoupper(substr(SITE_NAME, 0, 2)); ?></span>
                             </div>
                             <div class="flex-grow">
-                                <h3 class="author-name text-lg font-bold mb-1">Written by Travis Sutphin</h3>
+                                <h3 class="author-name text-lg font-bold mb-1">Written by <?php echo SITE_NAME; ?></h3>
                                 <p class="author-description text-sm mb-3">
-                                    AI-Tech-Solutions helping founders ship their products.
-                                    I turn half-built apps into launched businesses.
+                                    <?php echo DEFAULT_META_DESCRIPTION; ?>
                                 </p>
                                 <a href="<?php echo BASE_PATH; ?>/contact"
                                    class="text-primary-blue hover:text-primary-green transition-colors text-sm font-semibold">
-                                    Got a project that needs finishing? Let's chat →
+                                    Have a question? Get in touch →
                                 </a>
                             </div>
                         </div>

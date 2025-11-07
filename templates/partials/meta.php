@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?php echo e($title); ?></title>
 <meta name="description" content="<?php echo e($meta_description); ?>">
-<meta name="author" content="Travis Sutphin">
+<meta name="author" content="<?php echo SITE_NAME; ?>">
 
 <!-- Open Graph -->
 <meta property="og:title" content="<?php echo e($title); ?>">
@@ -17,7 +17,9 @@
 <meta name="twitter:title" content="<?php echo e($title); ?>">
 <meta name="twitter:description" content="<?php echo e($meta_description); ?>">
 <meta name="twitter:image" content="<?php echo SITE_URL . e($og_image); ?>">
-<meta name="twitter:creator" content="@travissutphin">
+<?php if (!empty(TWITTER_HANDLE)): ?>
+<meta name="twitter:creator" content="@<?php echo TWITTER_HANDLE; ?>">
+<?php endif; ?>
 
 <!-- Canonical URL -->
 <link rel="canonical" href="<?php echo SITE_URL . $_SERVER['REQUEST_URI']; ?>">
@@ -34,59 +36,25 @@
 <?php
 $schema = [
     "@context" => "https://schema.org",
-    "@type" => ["WebSite", "ProfessionalService"],
+    "@type" => "WebSite",
     "name" => SITE_NAME,
     "url" => SITE_URL,
     "description" => DEFAULT_META_DESCRIPTION,
-    "serviceType" => "AI Project Completion and Technical Consulting",
-    "provider" => [
-        "@type" => "Person",
-        "name" => "Travis Sutphin",
-        "jobTitle" => "AI-Tech-Solutions Consultant",
-        "url" => SITE_URL,
-        "sameAs" => [
-            "https://linkedin.com/in/travissutphin",
-            "https://github.com/travissutphin",
-            "https://twitter.com/travissutphin"
-        ]
-    ],
-    "hasOfferCatalog" => [
-        "@type" => "OfferCatalog",
-        "name" => "AI Project Completion Services",
-        "itemListElement" => [
-            [
-                "@type" => "Offer",
-                "itemOffered" => [
-                    "@type" => "Service",
-                    "name" => "AI Project Completion",
-                    "description" => "Complete stuck AI projects and deploy them to production"
-                ]
-            ],
-            [
-                "@type" => "Offer",
-                "itemOffered" => [
-                    "@type" => "Service",
-                    "name" => "AI Integration",
-                    "description" => "Add AI automation and intelligent features to existing applications"
-                ]
-            ],
-            [
-                "@type" => "Offer",
-                "itemOffered" => [
-                    "@type" => "Service",
-                    "name" => "AI-Tech-Solutions",
-                    "description" => "Strategic technical leadership for AI and automation projects"
-                ]
-            ]
-        ]
-    ],
-    "areaServed" => "Worldwide",
     "author" => [
         "@type" => "Person",
-        "name" => "Travis Sutphin",
+        "name" => SITE_NAME,
         "url" => SITE_URL
     ]
 ];
+
+// Add social profile links if configured
+$sameAs = [];
+if (!empty(LINKEDIN_URL)) $sameAs[] = LINKEDIN_URL;
+if (!empty(GITHUB_URL)) $sameAs[] = GITHUB_URL;
+if (!empty(TWITTER_HANDLE)) $sameAs[] = "https://twitter.com/" . TWITTER_HANDLE;
+if (!empty($sameAs)) {
+    $schema["author"]["sameAs"] = $sameAs;
+}
 
 // Add Article schema for blog posts
 if (isset($is_blog_post) && $is_blog_post) {
@@ -99,12 +67,12 @@ if (isset($is_blog_post) && $is_blog_post) {
         "dateModified" => $date ?? '',
         "author" => [
             "@type" => "Person",
-            "name" => "Travis Sutphin",
+            "name" => SITE_NAME,
             "url" => SITE_URL
         ],
         "publisher" => [
             "@type" => "Person",
-            "name" => "Travis Sutphin",
+            "name" => SITE_NAME,
             "url" => SITE_URL
         ],
         "mainEntityOfPage" => [

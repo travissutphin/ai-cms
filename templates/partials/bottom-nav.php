@@ -54,33 +54,40 @@ if (empty($current_page)) $current_page = 'home';
 
     <!-- Popup Content -->
     <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 bg-theme-card rounded-2xl shadow-xl p-6 w-11/12 max-w-sm">
-        <h3 class="text-center font-semibold text-theme-primary mb-4">Connect With Me</h3>
+        <h3 class="text-center font-semibold text-theme-primary mb-4">Connect</h3>
 
         <div class="grid grid-cols-4 gap-4">
-            <a href="https://www.reddit.com/r/travissutphin/" target="_blank" rel="noopener noreferrer"
+            <?php if (!empty(REDDIT_URL)): ?>
+            <a href="<?php echo REDDIT_URL; ?>" target="_blank" rel="noopener noreferrer"
                class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-theme-tertiary transition-colors">
                 <div class="w-12 h-12 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center mb-2">
                     <i class="fab fa-reddit text-white text-xl"></i>
                 </div>
                 <span class="text-xs text-theme-secondary">Reddit</span>
             </a>
+            <?php endif; ?>
 
-            <a href="https://github.com/travissutphin?tab=repositories" target="_blank" rel="noopener noreferrer"
+            <?php if (!empty(GITHUB_URL)): ?>
+            <a href="<?php echo GITHUB_URL; ?>" target="_blank" rel="noopener noreferrer"
                class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-theme-tertiary transition-colors">
                 <div class="w-12 h-12 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center mb-2">
                     <i class="fab fa-github text-white text-xl"></i>
                 </div>
                 <span class="text-xs text-theme-secondary">GitHub</span>
             </a>
+            <?php endif; ?>
 
-            <a href="https://www.linkedin.com/in/travis-sutphin-4472a1a/" target="_blank" rel="noopener noreferrer"
+            <?php if (!empty(LINKEDIN_URL)): ?>
+            <a href="<?php echo LINKEDIN_URL; ?>" target="_blank" rel="noopener noreferrer"
                class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-theme-tertiary transition-colors">
                 <div class="w-12 h-12 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center mb-2">
                     <i class="fab fa-linkedin-in text-white text-xl"></i>
                 </div>
                 <span class="text-xs text-theme-secondary">LinkedIn</span>
             </a>
+            <?php endif; ?>
 
+            <?php if (!empty(SITE_EMAIL)): ?>
             <a href="mailto:<?php echo SITE_EMAIL; ?>"
                class="flex flex-col items-center justify-center p-3 rounded-lg hover:bg-theme-tertiary transition-colors">
                 <div class="w-12 h-12 bg-gradient-to-br from-primary-green to-primary-blue rounded-full flex items-center justify-center mb-2">
@@ -88,6 +95,7 @@ if (empty($current_page)) $current_page = 'home';
                 </div>
                 <span class="text-xs text-theme-secondary">Email</span>
             </a>
+            <?php endif; ?>
         </div>
 
         <button id="close-social" class="mt-4 w-full py-2 text-theme-secondary text-sm">
